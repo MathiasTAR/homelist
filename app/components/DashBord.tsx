@@ -1,6 +1,6 @@
 "use client";
 import { useRouter } from "next/navigation";
-import { Button, Input, Checkbox, Card, Spinner, Pagination, Modal } from "@heroui/react";
+import { Button, Input, Checkbox, Card, Spinner, Pagination, Modal, Alert } from "@heroui/react";
 import { Icon } from "@iconify/react";
 import { useEffect, useState } from "react";
 import { createClient } from "../utils/supabase/client";
@@ -77,6 +77,11 @@ export function DashBord() {
     }
   };
 
+  const editTodo = async (id: string) => {
+    console.log("Editar tarefa com ID:", id);
+    alert("🚧 Recurso em construção! Em breve você poderá editar suas tarefas.");
+  };
+
   if (loading) return <div className="h-screen flex items-center justify-center"><Spinner size="lg" /></div>;
 
   return (
@@ -123,7 +128,7 @@ export function DashBord() {
                 </Button>
               </Modal.Trigger>
               <Modal.Backdrop>
-                <Modal.Container>
+                <Modal.Container size="md">
                   <Modal.Dialog>
                     <Modal.CloseTrigger />
                     <Modal.Header>
@@ -157,7 +162,7 @@ export function DashBord() {
           {/* Estatísticas */}
           <div className="flex flex-col gap-4 justify-center items-center w-full">
             <div className="flex items-center justify-center gap-2  w-full">
-              <Icon  icon="pixelarticons:chart-column-decreasing" width="24" className="text-default-400" />
+              <Icon icon="pixelarticons:chart" width="24" className="text-default-400" />
               {!isCollapsed && (
                 <p className="text-tiny uppercase text-default-400 font-bold">
                   Estatísticas
@@ -203,7 +208,7 @@ export function DashBord() {
       </aside>
 
       {/* ÁREA PRINCIPAL */}
-      <main className="flex-1 flex flex-col p-8 relative">
+      <main className="flex-1 flex flex-col p-4 relative">
         <div className="max-w-2xl mx-auto w-full flex flex-col h-full">
           <div className="flex-1 overflow-y-auto pr-2 mb-4 ">
             <div className="space-y-4">
@@ -219,9 +224,14 @@ export function DashBord() {
                       {todo.task}
                     </span>
                   </div>
-                  <Button isIconOnly size="sm" variant="primary" onClick={() => deleteTodo(todo.id)}>
-                    <Icon icon="pixelarticons:trash" width="18" />
-                  </Button>
+                  <div className="flex items-center gap-2">
+                    <Button  isIconOnly  size="sm" variant="secondary"  onPress={() => editTodo(todo.id)}>
+                      <Icon icon="pixelarticons:pen-square" width="18" />
+                    </Button>
+                    <Button isIconOnly size="sm" variant="danger-soft" onPress={() => deleteTodo(todo.id)}>
+                      <Icon icon="pixelarticons:trash" width="18" />
+                    </Button>
+                  </div>
                 </Card>
               ))}
               

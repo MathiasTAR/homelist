@@ -48,7 +48,7 @@ export function Login() {
   };
 
   return (
-    <Form className="flex w-96 flex-col gap-4" onSubmit={onSubmit}>
+    <Form className="flex w-full flex-col gap-4" onSubmit={onSubmit}>
       {/* Campo Nome */}
       <TextField variant="secondary" isRequired name="Name" minLength={3} >
         <Label>Nome</Label>
